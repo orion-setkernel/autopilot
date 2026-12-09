@@ -46,4 +46,5 @@ README "Hardening before fleet rollout" lists the pinning work, none of which is
   the child `-Command` string).
 - The repo is public: workflows run on GitHub-hosted runners (`ubuntu-latest`) only, never a
   self-hosted runner. Actions are pinned to a full commit SHA with the version in a comment;
-  there is no Dependabot, so bump them by hand.
+  Dependabot (`.github/dependabot.yml`, generated from setkernel/hq) opens one grouped weekly PR
+  to bump them, after a 7-day cooldown. That file is generated: change it in setkernel/hq.
