@@ -275,9 +275,9 @@ try {
             }
             default {
                 if ($code -eq 97) {
-                    Stop-Here "NOT CONFIRMED after $elapsed: the uploader finished, but Graph doesn't show this device registered with group tag '$tag' and a profile assigned. Not powered off. Check the import in Intune > Devices > Windows > Enrollment > Devices (import errors, another tenant, a different tag), then re-run."
+                    Stop-Here "NOT CONFIRMED after ${elapsed}: the uploader finished, but Graph doesn't show this device registered with group tag '$tag' and a profile assigned. Not powered off. Check the import in Intune > Devices > Windows > Enrollment > Devices (import errors, another tenant, a different tag), then re-run."
                 } elseif ($code -eq 98) {
-                    Stop-Here "NOT CONFIRMED after $elapsed: the uploader finished, but the Graph check of this device failed (see the log). Not powered off. Check the device in Intune > Devices > Windows > Enrollment > Devices, then re-run."
+                    Stop-Here "NOT CONFIRMED after ${elapsed}: the uploader finished, but the Graph check of this device failed (see the log). Not powered off. Check the device in Intune > Devices > Windows > Enrollment > Devices, then re-run."
                 } else {
                     Stop-Here "Autopilot registration FAILED (uploader exit code $code) after $elapsed. Not powered off. Open the log for the real error."
                 }
