@@ -44,9 +44,10 @@ This runs **elevated, at the most privileged moment** (OOBE), via `irm | iex`. O
 validated a working run, pin the supply chain so a single push or a PSGallery update can't change what the fleet executes:
 1. **Serve an immutable revision**, not `main`. In the redirect rule's `target_url` use a specific commit SHA or tag
    (`…/setkernel/autopilot/<commit-sha>/register.ps1`) and bump it deliberately per release.
-2. **Verify a SHA-256** in the one-liner instead of bare `irm | iex`:
+2. **Verify a SHA-256** in the one-liner instead of bare `irm | iex` (it runs a `.ps1` file, so it keeps the
+   `Set-ExecutionPolicy` step: OOBE's default policy blocks script files):
    ```powershell
-   $f="$env:TEMP\reg.ps1"; irm https://setkernel.net/ap -OutFile $f; if((Get-FileHash $f -Algorithm SHA256).Hash -ne '<PINNED-SHA256>'){throw 'hash mismatch'}; & $f
+   Set-ExecutionPolicy Bypass -Scope Process -Force; $f="$env:TEMP\reg.ps1"; irm https://setkernel.net/ap -OutFile $f; if((Get-FileHash $f -Algorithm SHA256).Hash -ne '<PINNED-SHA256>'){throw 'hash mismatch'}; & $f
    ```
 3. **Pin the uploader version** — add `-RequiredVersion '<validated>'` to the `Install-Script Get-WindowsAutopilotInfo` line (keep `-Force`).
 4. Restrict who can push to `main` and who can edit the `setkernel.net` zone.
