@@ -13,8 +13,9 @@ PowerShell 5.1. Licence: PolyForm Shield 1.0.0 (source-available, `LICENSE.md`).
 
 ## Commands
 ```sh
-# install:  none (needs pwsh locally; PSScriptAnalyzer optional)
-# test:     ./scripts/check.sh   # parse register.ps1, PSScriptAnalyzer errors if installed
+# install:  none (needs pwsh locally; PSScriptAnalyzer and Pester 5 optional)
+# test:     ./scripts/check.sh   # parse, 5.1-syntax check, PSScriptAnalyzer and Pester if installed
+#           Invoke-Pester ./tests  # (pwsh) just the offline tests in tests/register.Tests.ps1
 # lint:     (part of check.sh)
 # build:    none
 ```
@@ -31,7 +32,9 @@ README "Hardening before fleet rollout" lists the pinning work, none of which is
 
 ## Layout
 - `register.ps1`: the whole product.
-- `scripts/check.sh`: offline parse and lint check.
+- `scripts/check.sh`: offline parse, Windows PowerShell 5.1 syntax, lint and test check.
+- `tests/register.Tests.ps1`: Pester 5 tests of register.ps1's pure functions, loaded from its AST
+  (the script itself is never run).
 - `.github/workflows/ci.yml`: parse check.
 
 ## Traps and don't-touch
