@@ -104,9 +104,10 @@ try {
     }
 
     # --- PSGallery prereqs (a fresh OOBE has no provider yet). -Force bypasses the untrusted-repo prompt,
-    #     so we DON'T flip PSGallery to Trusted globally. (Production: add -RequiredVersion '<validated>'.) ---
+    #     so we DON'T flip PSGallery to Trusted globally. Get-WindowsAutopilotInfo is pinned to 3.9 (the PSGallery latest
+    #     on 2026-12-11); the next real OOBE run on a test device must confirm 3.9. ---
     $null = Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Force -ErrorAction SilentlyContinue
-    Install-Script -Name Get-WindowsAutopilotInfo -Force -Scope CurrentUser -ErrorAction Stop
+    Install-Script -Name Get-WindowsAutopilotInfo -RequiredVersion 3.9 -Force -Scope CurrentUser -ErrorAction Stop
 
     # --- resolve the script path robustly (this session's PATH isn't refreshed after Install-Script) ---
     $apScript = $null

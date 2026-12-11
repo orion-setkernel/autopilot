@@ -49,5 +49,5 @@ validated a working run, pin the supply chain so a single push or a PSGallery up
    ```powershell
    Set-ExecutionPolicy Bypass -Scope Process -Force; $f="$env:TEMP\reg.ps1"; irm https://setkernel.net/ap -OutFile $f; if((Get-FileHash $f -Algorithm SHA256).Hash -ne '<PINNED-SHA256>'){throw 'hash mismatch'}; & $f
    ```
-3. **Pin the uploader version** — add `-RequiredVersion '<validated>'` to the `Install-Script Get-WindowsAutopilotInfo` line (keep `-Force`).
+3. **Pin the uploader version** — done: `register.ps1` installs `Get-WindowsAutopilotInfo` with `-RequiredVersion 3.9` (the PSGallery latest on 2026-12-11). 3.9 is not yet confirmed: the next real OOBE run on a test device must validate it. The modules the uploader installs for `-Online` are not pinned yet.
 4. Restrict who can push to `main` and who can edit the `setkernel.net` zone.
