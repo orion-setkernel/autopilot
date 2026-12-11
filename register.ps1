@@ -133,7 +133,7 @@ function Get-FailureKind([string]$Log) {
 function Get-WaitMinutes([string]$Value) {
     if (-not $Value -or -not $Value.Trim()) { return 60 }
     $v = $Value.Trim()
-    if ($v -notmatch '^\d{1,4}\z') { return $null }
+    if ($v -notmatch '^[0-9]{1,4}\z') { return $null }
     $n = [int]$v
     if ($n -lt 1 -or $n -gt 1440) { return $null }
     return $n

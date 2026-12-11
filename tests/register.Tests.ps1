@@ -172,6 +172,7 @@ Describe 'Get-WaitMinutes' {
         @{ value = '1.5' }
         @{ value = 'abc' }
         @{ value = '30m' }
+        @{ value = "$([char]0x0661)$([char]0x0662)" }
     ) {
         Get-WaitMinutes $value | Should -BeNullOrEmpty
     }
