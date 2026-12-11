@@ -209,7 +209,8 @@ try {
     }
 
     # --- PSGallery prereqs (a fresh OOBE has no provider yet). -Force bypasses the untrusted-repo prompt,
-    #     so we DON'T flip PSGallery to Trusted globally. (Production: add -RequiredVersion '<validated>'.) ---
+    #     so we DON'T flip PSGallery to Trusted globally. Get-WindowsAutopilotInfo is pinned to 3.9 (the PSGallery latest
+    #     on 2026-12-11); the next real OOBE run on a test device must confirm 3.9. ---
     try {
         $null = Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Force -ErrorAction Stop
     } catch {
@@ -217,7 +218,7 @@ try {
         Write-Host "  Continuing in case NuGet is already present; the next step fails if it isn't." -ForegroundColor Yellow
     }
     try {
-        Install-Script -Name Get-WindowsAutopilotInfo -Force -Scope CurrentUser -ErrorAction Stop
+        Install-Script -Name Get-WindowsAutopilotInfo -RequiredVersion 3.9 -Force -Scope CurrentUser -ErrorAction Stop
     } catch {
         Stop-Here "Couldn't install Get-WindowsAutopilotInfo from PSGallery: $($_.Exception.Message)`nCheck network/proxy access to www.powershellgallery.com, then re-run."
         return
