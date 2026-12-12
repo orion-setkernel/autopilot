@@ -259,6 +259,12 @@ try {
     $elapsed = "{0}m {1}s" -f [int][math]::Floor($span.TotalMinutes), $span.Seconds
     try { Start-Transcript -Path $LogFile -Append -Force -ErrorAction Stop | Out-Null; $script:Logging = $true } catch {}
 
+    # Log each module the uploader installed for -Online, with its version: a fresh OOBE device has no others, so
+    # this is the list to pin (setkernel/autopilot#19). Diagnostic only; a failure here changes nothing.
+    try {
+        Get-InstalledModule -ErrorAction Stop | Sort-Object Name | ForEach-Object { Write-Host "Installed module: $($_.Name) $($_.Version)" -ForegroundColor DarkGray }
+    } catch {}
+
     if (-not $finished) {
         Stop-Here "TIMED OUT: registration did not finish within $waitMin min, so the uploader was stopped and this device was NOT powered off. Check Intune > Devices > Windows > Enrollment > Devices for this serial and its profile status, then re-run (set `$env:AP_TIMEOUT_MIN to wait longer)."
         return

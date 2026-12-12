@@ -30,7 +30,8 @@ setkernel's infrastructure code (not in this repo). So a merge to `main` reaches
 within minutes. Pinning the served revision is a change to that redirect, not only to this repo;
 README "Hardening before fleet rollout" lists the pinning work. Done so far: `register.ps1` pins `Get-WindowsAutopilotInfo` to 3.9
 (`Install-Script -RequiredVersion 3.9`), to be confirmed by the next real OOBE run. Not done: the served revision, the SHA-256
-in the one-liner, and the uploader's modules.
+in the one-liner, and the uploader's modules. For the modules, `register.ps1` logs an `Installed module: <name> <version>`
+line for each module the uploader installed; a test-device OOBE run with `AP_NOSHUTDOWN=1` keeps that log.
 
 ## Layout
 - `register.ps1`: the whole product.
@@ -50,7 +51,5 @@ in the one-liner, and the uploader's modules.
   are refused, and the group tag must match `^[A-Za-z0-9._-]{1,250}\z` case-sensitively
   (`-cmatch`, in `Test-GroupTag`; it is interpolated into the child command).
 - The repo is public: workflows run on GitHub-hosted runners (`ubuntu-latest`, `windows-latest`) only, never a
-  self-hosted runner. Actions are pinned to a full commit SHA with the version in a comment;
-  Dependabot (`.github/dependabot.yml`, generated from setkernel/hq) opens one grouped weekly PR
-  to bump them, only to releases at least 7 days old (`cooldown`). That file is generated: change
-  it in setkernel/hq; its `ignore` holds come from setkernel/agent-plugins `policy/versions.json`.
+  self-hosted runner. Actions are pinned to a full commit SHA with the version in a comment.
+  There is no Dependabot (removed in #18, setkernel/hq#2440): a pin is bumped by a deliberate PR.
