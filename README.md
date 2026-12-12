@@ -14,7 +14,8 @@ Set-ExecutionPolicy Bypass -Scope Process -Force; irm https://setkernel.net/ap |
 ```
 Sign in **once** at the Graph prompt as an **Intune Admin** (API auth only — it does *not* put that account
 on the device). The script uploads the hardware hash with a group tag, **waits until the Autopilot profile
-is assigned**, then powers off. Ship it.
+is assigned**, checks in Microsoft Graph that the device is registered with that tag and its profile assigned,
+then powers off. Ship it. If anything fails or can't be confirmed, it stays on and shows the log path.
 
 > Don't sign into Windows yourself during build, and never add a work account from *Settings → Access work
 > or school* (that enrolls **Personal**). The device must enroll through the **Autopilot OOBE** so it's Corporate.
@@ -24,7 +25,8 @@ is assigned**, then powers off. Ship it.
 | --- | --- | --- |
 | `AP_TAG` | group tag / Autopilot OrderID (drives the dynamic-group → profile assignment) | `corp` |
 | `AP_PROKEY` | a **purchased** Windows Pro key to upgrade a Home device (`changepk` + reboot, then re-run) | — |
-| `AP_NOSHUTDOWN` | `1` = don't power off (reboot straight into the Autopilot OOBE — handy for your own device) | — |
+| `AP_NOSHUTDOWN` | `1` = don't power off (reboot straight into the Autopilot OOBE — handy for your own device); any other value is ignored | — |
+| `AP_TIMEOUT_MIN` | minutes to wait for the upload and profile assignment before giving up without powering off (whole number, 1–1440) | `60` |
 
 ## Prerequisites in your tenant
 1. An **Autopilot deployment profile** assigned to a **dynamic device group** whose rule matches the tag, e.g.

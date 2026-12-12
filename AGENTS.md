@@ -13,8 +13,9 @@ PowerShell 5.1. Licence: PolyForm Shield 1.0.0 (source-available, `LICENSE.md`).
 
 ## Commands
 ```sh
-# install:  none (needs pwsh locally; PSScriptAnalyzer optional)
-# test:     ./scripts/check.sh   # parse register.ps1, PSScriptAnalyzer errors if installed
+# install:  none (needs pwsh locally; PSScriptAnalyzer and Pester 5 optional)
+# test:     ./scripts/check.sh   # parse, 5.1-syntax check, PSScriptAnalyzer and Pester if installed
+#           Invoke-Pester ./tests  # (pwsh) just the offline tests in tests/register.Tests.ps1
 # lint:     (part of check.sh)
 # build:    none
 ```
@@ -33,7 +34,9 @@ in the one-liner, and the uploader's modules.
 
 ## Layout
 - `register.ps1`: the whole product.
-- `scripts/check.sh`: offline parse and lint check.
+- `scripts/check.sh`: offline parse, Windows PowerShell 5.1 syntax, lint and test check.
+- `tests/register.Tests.ps1`: Pester 5 tests of register.ps1's pure functions, loaded from its AST
+  (the script itself is never run).
 - `.github/workflows/ci.yml`: parse check, `scripts/check.sh` with PSScriptAnalyzer, and a Windows PowerShell 5.1 parse.
 
 ## Traps and don't-touch
@@ -44,8 +47,8 @@ in the one-liner, and the uploader's modules.
   and the error vanishes); use the existing `Stop-Here …; return` pattern. The community
   uploader runs in a child `powershell.exe` for the same reason.
 - Stay compatible with Windows PowerShell 5.1 at OOBE, and keep the guards: Home SKUs (98–101)
-  are refused, and the group tag must match `^[A-Za-z0-9._-]{1,250}$` (it is interpolated into
-  the child `-Command` string).
+  are refused, and the group tag must match `^[A-Za-z0-9._-]{1,250}\z` case-sensitively
+  (`-cmatch`, in `Test-GroupTag`; it is interpolated into the child command).
 - The repo is public: workflows run on GitHub-hosted runners (`ubuntu-latest`, `windows-latest`) only, never a
   self-hosted runner. Actions are pinned to a full commit SHA with the version in a comment;
   Dependabot (`.github/dependabot.yml`, generated from setkernel/hq) opens one grouped weekly PR
